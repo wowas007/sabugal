@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sabugal.de</title>
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="de" href="https://sabugal.de/" />
+<link rel="alternate" hreflang="es" href="https://sabugal.de/?lang=es" />
+<style>
+  @font-face{font-family:'Albert Sans';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/albert-sans-300.woff2') format('woff2')}
+  @font-face{font-family:'Albert Sans';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/albert-sans-400.woff2') format('woff2')}
+  @font-face{font-family:'Albert Sans';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/albert-sans-600.woff2') format('woff2')}
+
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#fafafa;--fg:#1d1d1f;--muted:#86868b;--sans:'Albert Sans',system-ui,sans-serif}
+
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:clamp(2rem,5vw,4rem)}
+
+  .lang{position:fixed;top:clamp(1.5rem,3vw,2.5rem);right:clamp(2rem,5vw,4rem);display:flex;gap:.1rem;font-size:.65rem;font-weight:400;letter-spacing:.04em;z-index:10}
+  .lang button{background:none;border:none;font-family:var(--sans);font-size:.65rem;color:var(--muted);padding:.35rem .5rem;border-radius:4px;cursor:pointer;transition:color .2s;letter-spacing:.04em}
+  .lang button:hover{color:var(--fg)}
+  .lang button.active{color:var(--fg);font-weight:600}
+
+  .main{text-align:center;max-width:520px;animation:up .8s cubic-bezier(.25,1,.5,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  .brand{font-size:clamp(2.6rem,7vw,4rem);font-weight:300;letter-spacing:-.04em;line-height:1;margin-bottom:1.2em}
+  .brand b{font-weight:600}
+
+  .lines{font-weight:300;font-size:.95rem;line-height:1.8;color:var(--muted);transition:opacity .25s}
+</style>
+</head>
+<body>
+
+<div class="lang">
+  <button class="active" data-lang="de">DE</button>
+  <button data-lang="es">ES</button>
+</div>
+
+<div class="main">
+  <div class="brand"><b>sabugal</b>.de</div>
+  <p class="lines" id="lines">
+    Diese Domain wird ausschließlich für E-Mail genutzt.<br>
+    Es gibt hier keine Inhalte.
+  </p>
+</div>
+
+<script>
+const i18n = {
+  de: { lines: 'Diese Domain wird ausschließlich für E-Mail genutzt.<br>Es gibt hier keine Inhalte.', lang: 'de' },
+  es: { lines: 'Este dominio se utiliza exclusivamente para correo electrónico.<br>Aquí no hay contenido.', lang: 'es' }
+};
+const linesEl = document.getElementById('lines');
+const buttons = document.querySelectorAll('.lang button');
+function setLang(lang) {
+  const t = i18n[lang];
+  if (!t) return;
+  linesEl.style.opacity = '0';
+  setTimeout(() => {
+    linesEl.innerHTML = t.lines;
+    document.documentElement.lang = t.lang;
+    linesEl.style.opacity = '1';
+  }, 200);
+  buttons.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+}
+buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+const urlLang = new URLSearchParams(window.location.search).get('lang');
+if (urlLang && i18n[urlLang] && urlLang !== 'de') setLang(urlLang);
+</script>
+
+</body>
+</html>
