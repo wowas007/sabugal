@@ -4,71 +4,180 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sabugal.de</title>
+<meta name="description" content="sabugal.de wird ausschließlich für E-Mail-Kommunikation genutzt.">
 <meta name="robots" content="noindex">
-<link rel="alternate" hreflang="de" href="https://sabugal.de/" />
-<link rel="alternate" hreflang="es" href="https://sabugal.de/?lang=es" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
-  @font-face{font-family:'Albert Sans';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/albert-sans-300.woff2') format('woff2')}
-  @font-face{font-family:'Albert Sans';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/albert-sans-400.woff2') format('woff2')}
-  @font-face{font-family:'Albert Sans';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/albert-sans-600.woff2') format('woff2')}
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-  :root{--bg:#fafafa;--fg:#1d1d1f;--muted:#86868b;--sans:'Albert Sans',system-ui,sans-serif}
+  :root {
+    --bg: #f3ede1;
+    --fg: #1c1814;
+    --muted: #8a8378;
+    --accent: #b04a25;
+    --line: rgba(28, 24, 20, 0.14);
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
 
-  body{background:var(--bg);color:var(--fg);font-family:var(--sans);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:clamp(2rem,5vw,4rem)}
+  html { font-size: 16px; }
 
-  .lang{position:fixed;top:clamp(1.5rem,3vw,2.5rem);right:clamp(2rem,5vw,4rem);display:flex;gap:.1rem;font-size:.65rem;font-weight:400;letter-spacing:.04em;z-index:10}
-  .lang button{background:none;border:none;font-family:var(--sans);font-size:.65rem;color:var(--muted);padding:.35rem .5rem;border-radius:4px;cursor:pointer;transition:color .2s;letter-spacing:.04em}
-  .lang button:hover{color:var(--fg)}
-  .lang button.active{color:var(--fg);font-weight:600}
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--serif);
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 3rem);
+    position: relative;
+    overflow-x: hidden;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+  }
 
-  .main{text-align:center;max-width:520px;animation:up .8s cubic-bezier(.25,1,.5,1) both}
-  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
 
-  .brand{font-size:clamp(2.6rem,7vw,4rem);font-weight:300;letter-spacing:-.04em;line-height:1;margin-bottom:1.2em}
-  .brand b{font-weight:600}
+  .frame {
+    position: fixed;
+    inset: clamp(1.25rem, 3.5vw, 2.25rem);
+    border: 1px solid var(--line);
+    pointer-events: none;
+    z-index: 2;
+  }
 
-  .lines{font-weight:300;font-size:.95rem;line-height:1.8;color:var(--muted);transition:opacity .25s}
+  .frame::before, .frame::after {
+    content: '';
+    position: absolute;
+    width: 14px; height: 14px;
+    border: 1px solid var(--accent);
+    opacity: 0.45;
+  }
+  .frame::before { top: -7px; left: -7px; border-right: none; border-bottom: none; }
+  .frame::after  { bottom: -7px; right: -7px; border-left: none; border-top: none; }
+
+  .label {
+    position: fixed;
+    top: clamp(2.25rem, 5vw, 3.25rem);
+    right: clamp(2.25rem, 5vw, 3.25rem);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    z-index: 10;
+  }
+
+  main {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    max-width: 720px;
+    animation: fade-in 1.2s ease-out;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .at {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(7.5rem, 17vw, 12rem);
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    line-height: 0.82;
+    color: var(--accent);
+    margin-bottom: 0.35em;
+    letter-spacing: -0.04em;
+    transform: translateX(-0.04em);
+    display: inline-block;
+    animation: fade-in 1.4s 0.1s ease-out backwards;
+  }
+
+  .domain {
+    font-family: var(--serif);
+    font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+    font-weight: 400;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    animation: fade-in 1.4s 0.25s ease-out backwards;
+  }
+  .domain .dot {
+    color: var(--accent);
+    display: inline-block;
+    transform: translateY(-0.05em);
+  }
+
+  .rule {
+    width: 2.5rem;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.45;
+    margin: 0 auto clamp(2rem, 4vw, 2.75rem);
+    animation: fade-in 1.4s 0.4s ease-out backwards;
+  }
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 36rem;
+    margin: 0 auto;
+    animation: fade-in 1.4s 0.55s ease-out backwards;
+  }
+  .note {
+    font-family: var(--mono);
+    font-size: clamp(0.78rem, 1.05vw, 0.88rem);
+    color: var(--muted);
+    line-height: 1.7;
+    letter-spacing: 0.005em;
+  }
+  .note.es {
+    font-style: italic;
+  }
+
+  @media (max-width: 640px) {
+    .label {
+      top: 1.6rem;
+      right: 1.6rem;
+      font-size: 0.65rem;
+    }
+    .frame { inset: 0.9rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+  }
 </style>
 </head>
 <body>
+<div class="frame"></div>
 
-<div class="lang">
-  <button class="active" data-lang="de">DE</button>
-  <button data-lang="es">ES</button>
-</div>
+<div class="label">www.sabugal.de</div>
 
-<div class="main">
-  <div class="brand"><b>sabugal</b>.de</div>
-  <p class="lines" id="lines">
-    Diese Domain wird ausschließlich für E-Mail genutzt.<br>
-    Es gibt hier keine Inhalte.
-  </p>
-</div>
+<main>
+  <div class="at" aria-hidden="true">@</div>
+  <h1 class="domain">sabugal<span class="dot">.</span>de</h1>
+  <div class="rule" aria-hidden="true"></div>
 
-<script>
-const i18n = {
-  de: { lines: 'Diese Domain wird ausschließlich für E-Mail genutzt.<br>Es gibt hier keine Inhalte.', lang: 'de' },
-  es: { lines: 'Este dominio se utiliza exclusivamente para correo electrónico.<br>Aquí no hay contenido.', lang: 'es' }
-};
-const linesEl = document.getElementById('lines');
-const buttons = document.querySelectorAll('.lang button');
-function setLang(lang) {
-  const t = i18n[lang];
-  if (!t) return;
-  linesEl.style.opacity = '0';
-  setTimeout(() => {
-    linesEl.innerHTML = t.lines;
-    document.documentElement.lang = t.lang;
-    linesEl.style.opacity = '1';
-  }, 200);
-  buttons.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-}
-buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-
-const urlLang = new URLSearchParams(window.location.search).get('lang');
-if (urlLang && i18n[urlLang] && urlLang !== 'de') setLang(urlLang);
-</script>
-
+  <div class="notes">
+    <p class="note de" lang="de">Diese Domain wird ausschließlich für E-Mail-Kommunikation genutzt.</p>
+    <p class="note es" lang="es">Este dominio se utiliza exclusivamente para la comunicación por correo electrónico.</p>
+  </div>
+</main>
 </body>
 </html>
